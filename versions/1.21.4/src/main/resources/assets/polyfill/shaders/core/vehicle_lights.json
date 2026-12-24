@@ -1,0 +1,10 @@
+{
+    "vertex": "polyfill:core/vehicle_lights",
+    "fragment": "polyfill:core/vehicle_lights",
+    "samplers": [
+        { "name": "SceneSampler" },
+        { "name": "DepthSampler" }
+    ],
+    "uniforms": [
+    ]
+}

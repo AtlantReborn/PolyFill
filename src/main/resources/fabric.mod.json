@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "id": "${id}",
+  "version": "${version}",
+  "name": "${name}",
+  "description": "Keeps the AtlantWorld interface and vehicle lights visible while an Iris shader pack is active.",
+  "authors": [
+    "AtlantWorld"
+  ],
+  "contact": {
+    "sources": "https://github.com/AtlantReborn/PolyFill",
+    "issues": "https://github.com/AtlantReborn/PolyFill/issues"
+  },
+  "license": "GPL-3.0-only",
+  "icon": "assets/${id}/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "dev.atlant.polyfill.PolyfillMod"
+    ]
+  },
+  "mixins": [
+    "polyfill.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.16",
+    "minecraft": "${minecraft}",
+    "java": ">=${java}"
+  }
+}

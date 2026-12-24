@@ -1,0 +1,63 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['**.md', 'docs/**']
+  pull_request:
+    paths-ignore: ['**.md', 'docs/**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Новый пуш в ту же ветку отменяет сборку предыдущего.
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      # Java 25 нужна узлу 26.1, остальным 21. Последняя в списке становится основной.
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: |
+            25
+            21
+          cache: gradle
+
+      - name: Build all versions
+        run: ./gradlew buildAndCollect
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: polyfill-jars
+          path: build/libs/*/*.jar
+          if-no-files-found: error
+          retention-days: 14
+
+      # Те же jar по одному, без архива: в этом режиме шаг принимает ровно один файл.
+      - uses: actions/upload-artifact@v7
+        with: { path: 'build/libs/*/*+1.21.1.jar', archive: false, if-no-files-found: error, retention-days: 14 }
+      - uses: actions/upload-artifact@v7
+        with: { path: 'build/libs/*/*+1.21.3.jar', archive: false, if-no-files-found: error, retention-days: 14 }
+      - uses: actions/upload-artifact@v7
+        with: { path: 'build/libs/*/*+1.21.4.jar', archive: false, if-no-files-found: error, retention-days: 14 }
+      - uses: actions/upload-artifact@v7
+        with: { path: 'build/libs/*/*+1.21.5.jar', archive: false, if-no-files-found: error, retention-days: 14 }
+      - uses: actions/upload-artifact@v7
+        with: { path: 'build/libs/*/*+1.21.8.jar', archive: false, if-no-files-found: error, retention-days: 14 }
+      - uses: actions/upload-artifact@v7
+        with: { path: 'build/libs/*/*+1.21.10.jar', archive: false, if-no-files-found: error, retention-days: 14 }
+      - uses: actions/upload-artifact@v7
+        with: { path: 'build/libs/*/*+1.21.11.jar', archive: false, if-no-files-found: error, retention-days: 14 }
+      - uses: actions/upload-artifact@v7
+        with: { path: 'build/libs/*/*+26.1.2.jar', archive: false, if-no-files-found: error, retention-days: 14 }

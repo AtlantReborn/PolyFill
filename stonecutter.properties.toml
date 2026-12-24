@@ -1,0 +1,31 @@
+# Общие свойства и их версионные переопределения (таблицы по id узла).
+mod.id = "polyfill"
+mod.name = "PolyFill"
+mod.version = "1.0.0"
+
+deps.fabric_loader = "0.19.3"
+loomx.loom_version = "1.17.17"
+
+["1.21.1"]
+mod.mc_compat = ">=1.21 <=1.21.1"
+
+["1.21.3"]
+mod.mc_compat = ">=1.21.2 <=1.21.3"
+
+["1.21.4"]
+mod.mc_compat = "1.21.4"
+
+["1.21.5"]
+mod.mc_compat = "1.21.5"
+
+["1.21.8"]
+mod.mc_compat = ">=1.21.6 <=1.21.8"
+
+["1.21.10"]
+mod.mc_compat = ">=1.21.9 <=1.21.10"
+
+["1.21.11"]
+mod.mc_compat = "1.21.11"
+
+["26.1.x"]
+mod.mc_compat = "~26.1"

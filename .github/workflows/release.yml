@@ -1,0 +1,49 @@
+name: Release
+
+# Тег v1.0.0 собирает все jar и создаёт ЧЕРНОВИК релиза: публикует его человек после проверки в игре.
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Check that the tag matches mod.version
+        id: version
+        run: |
+          version=$(sed -n 's/^mod\.version = "\(.*\)"$/\1/p' stonecutter.properties.toml)
+          if [ "v$version" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::Тег $GITHUB_REF_NAME не совпадает с mod.version = $version"
+            exit 1
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+      # Java 25 нужна узлу 26.1, остальным 21. Последняя в списке становится основной.
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: |
+            25
+            21
+
+      - name: Build all versions
+        run: ./gradlew buildAndCollect
+
+      - name: Create draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" "build/libs/$VERSION"/*.jar \
+            --repo "$GITHUB_REPOSITORY" --verify-tag --draft \
+            --title "PolyFill $VERSION" \
+            --notes "Pick the jar for your Minecraft version, see the table in the README."

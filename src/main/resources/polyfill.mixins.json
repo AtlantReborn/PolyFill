@@ -1,0 +1,14 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "dev.atlant.polyfill.mixin",
+  "compatibilityLevel": "${java}",
+  "client": [
+    "GameRendererMixin",
+    "IrisPipelineMixin",${versionMixins}
+    "LevelRendererMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
